@@ -1,0 +1,1005 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Campus Leadership</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: #123b6d;
+            color: white;
+            padding: 30px 20px;
+            z-index: 1000;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .logo-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: white;
+            color: #123b6d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: auto;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo h2 {
+            margin-top: 15px;
+            font-size: 20px;
+        }
+
+        .logo p {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        .nav-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.6;
+            margin-bottom: 12px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 13px 15px;
+            margin-bottom: 7px;
+            border-radius: 8px;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        .sidebar a:hover {
+            background: #1769aa;
+            padding-left: 22px;
+        }
+
+        /* =========================
+           MAIN CONTENT
+        ========================= */
+
+        .main {
+            margin-left: 250px;
+            min-height: 100vh;
+        }
+
+        /* TOP HEADER */
+
+        .top-header {
+            background: white;
+            padding: 30px 50px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .top-header h1 {
+            color: #123b6d;
+            font-size: 34px;
+        }
+
+        .top-header p {
+            color: #777;
+            margin-top: 7px;
+        }
+
+        /* CONTENT */
+
+        .content {
+            width: 90%;
+            max-width: 1150px;
+            margin: 40px auto;
+        }
+
+        /* SECTION */
+
+        .section {
+            margin-bottom: 60px;
+            scroll-margin-top: 30px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .section-number {
+            width: 42px;
+            height: 42px;
+            background: #123b6d;
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .section-header h2 {
+            color: #123b6d;
+            font-size: 25px;
+        }
+
+        .section-line {
+            flex: 1;
+            height: 1px;
+            background: #d7dce2;
+        }
+
+        /* =========================
+           PRESIDENT
+        ========================= */
+
+        .president-box {
+            background: white;
+            border-radius: 12px;
+            padding: 35px;
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            border-left: 6px solid #1769aa;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+        }
+
+        .president-box img {
+            width: 170px;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .position-label {
+            color: #1769aa;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .president-box h3 {
+            font-size: 26px;
+            color: #123b6d;
+            margin-bottom: 10px;
+        }
+
+        .president-box p {
+            color: #666;
+        }
+
+        /* =========================
+           CAMPUS OFFICIALS
+        ========================= */
+
+        .official-row {
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            padding: 18px 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            transition: 0.3s;
+        }
+
+        .official-row:hover {
+            transform: translateX(7px);
+        }
+
+        .official-row img {
+            width: 85px;
+            height: 85px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .official-row h3 {
+            color: #123b6d;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .official-row p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* =========================
+           DEANS
+        ========================= */
+
+        .dean-list {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+        }
+
+        .dean-item {
+            display: grid;
+            grid-template-columns: 100px 1fr 1.5fr;
+            align-items: center;
+            gap: 25px;
+            padding: 20px 25px;
+            border-bottom: 1px solid #e5e5e5;
+            transition: 0.3s;
+        }
+
+        .dean-item:last-child {
+            border-bottom: none;
+        }
+
+        .dean-item:hover {
+            background: #f5f9fd;
+        }
+
+        .dean-item img {
+            width: 75px;
+            height: 75px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .dean-name {
+            color: #123b6d;
+            font-weight: bold;
+        }
+
+        .dean-position {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* =========================
+           FACULTY
+        ========================= */
+
+        .faculty-list {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+        }
+
+        .faculty-item {
+            display: flex;
+            align-items: center;
+            padding: 18px 25px;
+            border-bottom: 1px solid #e5e5e5;
+            gap: 20px;
+            transition: 0.3s;
+        }
+
+        .faculty-item:last-child {
+            border-bottom: none;
+        }
+
+        .faculty-item:hover {
+            background: #f5f9fd;
+        }
+
+        .faculty-number {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #e8f1f9;
+            color: #123b6d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .faculty-item img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .faculty-info {
+            flex: 1;
+        }
+
+        .faculty-info h3 {
+            color: #123b6d;
+            font-size: 17px;
+            margin-bottom: 5px;
+        }
+
+        .faculty-info p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .role {
+            background: #e8f1f9;
+            color: #1769aa;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            background: #123b6d;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 900px) {
+
+            .sidebar {
+                width: 200px;
+            }
+
+            .main {
+                margin-left: 200px;
+            }
+
+            .dean-item {
+                grid-template-columns: 80px 1fr;
+            }
+
+            .dean-position {
+                grid-column: 2;
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .logo {
+                margin-bottom: 20px;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                margin-right: 5px;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .top-header {
+                padding: 25px;
+            }
+
+            .top-header h1 {
+                font-size: 27px;
+            }
+
+            .content {
+                width: 92%;
+            }
+
+            .president-box {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .official-row {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .dean-item {
+                display: flex;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .faculty-item {
+                flex-wrap: wrap;
+            }
+
+            .role {
+                margin-left: 55px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+
+    <!-- =========================
+         SIDEBAR
+    ========================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-circle">
+                CL
+            </div>
+
+            <h2>Campus Leadership</h2>
+
+            <p>University Directory</p>
+
+        </div>
+
+
+        <div class="nav-title">
+            Navigation
+        </div>
+
+
+        <a href="#university">
+            University Leadership
+        </a>
+
+        <a href="#campus">
+            Campus Officials
+        </a>
+
+        <a href="#deans">
+            Department Deans
+        </a>
+
+        <a href="#faculty">
+            Faculty & Staff
+        </a>
+
+    </aside>
+
+
+    <!-- =========================
+         MAIN
+    ========================= -->
+
+    <div class="main">
+
+
+        <!-- TOP HEADER -->
+
+        <div class="top-header">
+
+            <h1>Meet the Campus Leadership</h1>
+
+            <p>
+                University and Campus Officials Directory
+            </p>
+
+        </div>
+
+
+        <div class="content">
+
+
+            <!-- =========================
+                 UNIVERSITY
+            ========================= -->
+
+            <section class="section" id="university">
+
+                <div class="section-header">
+
+                    <div class="section-number">
+                        01
+                    </div>
+
+                    <h2>
+                        University Leadership
+                    </h2>
+
+                    <div class="section-line"></div>
+
+                </div>
+
+
+                <div class="president-box">
+
+                    <img src="president.jpg"
+                         alt="University President">
+
+                    <div>
+
+                        <div class="position-label">
+                            University President
+                        </div>
+
+                        <h3>
+                            Dr. Nordy D. Siason Jr., CESO VI
+                        </h3>
+
+                        <p>
+                            University President
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 CAMPUS
+            ========================= -->
+
+            <section class="section" id="campus">
+
+                <div class="section-header">
+
+                    <div class="section-number">
+                        02
+                    </div>
+
+                    <h2>
+                        Campus Officials
+                    </h2>
+
+                    <div class="section-line"></div>
+
+                </div>
+
+
+                <div class="official-row">
+
+                    <img src="campus-administrator.jpg"
+                         alt="Campus Administrator">
+
+                    <div>
+
+                        <h3>
+                            Dr. Michael B. Dizon EdD, PhD
+                        </h3>
+
+                        <p>
+                            Campus Administrator
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="official-row">
+
+                    <img src="administrative-officer.jpg"
+                         alt="Administrative Officer">
+
+                    <div>
+
+                        <h3>
+                            Melby P. Parreño
+                        </h3>
+
+                        <p>
+                            Administrative Officer
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 DEANS
+            ========================= -->
+
+            <section class="section" id="deans">
+
+                <div class="section-header">
+
+                    <div class="section-number">
+                        03
+                    </div>
+
+                    <h2>
+                        Department Level - Deans
+                    </h2>
+
+                    <div class="section-line"></div>
+
+                </div>
+
+
+                <div class="dean-list">
+
+
+                    <div class="dean-item">
+
+                        <img src="dean1.jpg"
+                             alt="Dean">
+
+                        <div class="dean-name">
+                            Wenda P. Panes, EDD
+                        </div>
+
+                        <div class="dean-position">
+                            Dean of College of Informatics and Computing Innovation
+                        </div>
+
+                    </div>
+
+
+                    <div class="dean-item">
+
+                        <img src="dean2.jpg"
+                             alt="Dean">
+
+                        <div class="dean-name">
+                            Noli L. Gerona, PhD
+                        </div>
+
+                        <div class="dean-position">
+                            Dean of College of Agriculture
+                        </div>
+
+                    </div>
+
+
+                    <div class="dean-item">
+
+                        <img src="dean3.jpg"
+                             alt="Dean">
+
+                        <div class="dean-name">
+                            Janice H. Ching, DDM-ET
+                        </div>
+
+                        <div class="dean-position">
+                            Dean of College of Business, Management, and Sustainable Development
+                        </div>
+
+                    </div>
+
+
+                    <div class="dean-item">
+
+                        <img src="dean4.jpg"
+                             alt="Dean">
+
+                        <div class="dean-name">
+                            Rene T. Estomo, PhD
+                        </div>
+
+                        <div class="dean-position">
+                            Dean of College of Education
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 FACULTY AND STAFF
+            ========================= -->
+
+            <section class="section" id="faculty">
+
+                <div class="section-header">
+
+                    <div class="section-number">
+                        04
+                    </div>
+
+                    <h2>
+                        CICI Faculty Members and Staff
+                    </h2>
+
+                    <div class="section-line"></div>
+
+                </div>
+
+
+                <div class="faculty-list">
+
+
+                    <div class="faculty-item">
+
+                        <div class="faculty-number">
+                            01
+                        </div>
+
+                        <img src="faculty1.jpg"
+                             alt="CICI Faculty Member">
+
+                        <div class="faculty-info">
+
+                            <h3>
+                                Dr. Analiza G. Alingalan
+                            </h3>
+
+                            <p>
+                                CICI Faculty Member
+                            </p>
+
+                        </div>
+
+                        <span class="role">
+                            Faculty
+                        </span>
+
+                    </div>
+
+
+                    <div class="faculty-item">
+
+                        <div class="faculty-number">
+                            02
+                        </div>
+
+                        <img src="faculty2.jpg"
+                             alt="CICI Faculty Member">
+
+                        <div class="faculty-info">
+
+                            <h3>
+                                Dr. Weena P. Bulnes
+                            </h3>
+
+                            <p>
+                                CICI Faculty Member
+                            </p>
+
+                        </div>
+
+                        <span class="role">
+                            Faculty
+                        </span>
+
+                    </div>
+
+
+                    <div class="faculty-item">
+
+                        <div class="faculty-number">
+                            03
+                        </div>
+
+                        <img src="faculty3.jpg"
+                             alt="CICI Faculty Member">
+
+                        <div class="faculty-info">
+
+                            <h3>
+                                Dr. Dythne P. Dacudao
+                            </h3>
+
+                            <p>
+                                CICI Faculty Member
+                            </p>
+
+                        </div>
+
+                        <span class="role">
+                            Faculty
+                        </span>
+
+                    </div>
+
+
+                    <div class="faculty-item">
+
+                        <div class="faculty-number">
+                            04
+                        </div>
+
+                        <img src="faculty4.jpg"
+                             alt="CICI Faculty Member">
+
+                        <div class="faculty-info">
+
+                            <h3>
+                                Dr. Ian P. Sugatan
+                            </h3>
+
+                            <p>
+                                CCS Faculty Member
+                            </p>
+
+                        </div>
+
+                        <span class="role">
+                            Faculty
+                        </span>
+
+                    </div>
+
+
+                    <div class="faculty-item">
+
+                        <div class="faculty-number">
+                            05
+                        </div>
+
+                        <img src="faculty5.jpg"
+                             alt="CICI Faculty Member">
+
+                        <div class="faculty-info">
+
+                            <h3>
+                                Instr. Dave Allan Tagacay
+                            </h3>
+
+                            <p>
+                                CICI Faculty Member
+                            </p>
+
+                        </div>
+
+                        <span class="role">
+                            Faculty
+                        </span>
+
+                    </div>
+
+
+                    <div class="faculty-item">
+
+                        <div class="faculty-number">
+                            06
+                        </div>
+
+                        <img src="faculty6.jpg"
+                             alt="CICI Faculty Member">
+
+                        <div class="faculty-info">
+
+                            <h3>
+                                Instr. Ivan Silvestre
+                            </h3>
+
+                            <p>
+                                CICI Faculty Member
+                            </p>
+
+                        </div>
+
+                        <span class="role">
+                            Faculty
+                        </span>
+
+                    </div>
+
+
+                    <div class="faculty-item">
+
+                        <div class="faculty-number">
+                            07
+                        </div>
+
+                        <img src="staff7.jpg"
+                             alt="CICI Staff Member">
+
+                        <div class="faculty-info">
+
+                            <h3>
+                                Andrea P. Delos Santos
+                            </h3>
+
+                            <p>
+                                CICI Staff Member
+                            </p>
+
+                        </div>
+
+                        <span class="role">
+                            Staff
+                        </span>
+
+                    </div>
+
+
+                    <div class="faculty-item">
+
+                        <div class="faculty-number">
+                            08
+                        </div>
+
+                        <img src="staff8.jpg"
+                             alt="CICI Staff Member">
+
+                        <div class="faculty-info">
+
+                            <h3>
+                                Jay Michael O. Borcillo
+                            </h3>
+
+                            <p>
+                                CCS Staff Member
+                            </p>
+
+                        </div>
+
+                        <span class="role">
+                            Staff
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <p>
+                &copy; 2026 Campus Leadership | College of Computer Studies
+            </p>
+
+        </footer>
+
+
+    </div>
+
+</body>
+
+</html>
+```
